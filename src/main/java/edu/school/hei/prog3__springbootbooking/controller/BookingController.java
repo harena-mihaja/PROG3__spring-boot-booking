@@ -20,18 +20,15 @@ public class BookingController {
     }
 
     @GetMapping("/booking")
-    public ResponseEntity<List<Booking>> getAllBookings()
-    {
+    public ResponseEntity<List<Booking>> getAllBookings() {
         return (ResponseEntity.ok(bookingService.getAllBookings()));
     }
 
     @PostMapping("/booking")
-    public ResponseEntity<?> saveBookings (@RequestBody List<Booking> newBookings)
-    {
+    public ResponseEntity<?> saveBookings(@RequestBody List<Booking> newBookings) {
         try {
             return (ResponseEntity.ok(bookingService.saveBookings(newBookings)));
-        }catch (IllegalArgumentException e)
-        {
+        } catch (IllegalArgumentException e) {
             return (ResponseEntity.badRequest().body(e.getMessage()));
         }
     }

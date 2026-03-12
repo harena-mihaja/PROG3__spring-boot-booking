@@ -25,10 +25,8 @@ public class BookingService {
         return (repository.saveBookings(newBookings));
     }
 
-    private void validateRoomNumber(List<Booking> newBooking)
-    {
-        for (Booking booking : newBooking)
-        {
+    private void validateRoomNumber(List<Booking> newBooking) {
+        for (Booking booking : newBooking) {
             if (booking.getRoomNumber() < 1 || booking.getRoomNumber() > 9)
                 throw new IllegalArgumentException("The room number " + booking.getRoomNumber() + " does not exist. Please select a room number between 1 to 9.");
         }

@@ -1,11 +1,8 @@
 package edu.school.hei.prog3__springbootbooking.entity;
 
-import org.springframework.stereotype.Component;
-
 import java.time.LocalDate;
 import java.util.Objects;
 
-@Component
 public class Booking {
     private Long id;
     private String clientName;
