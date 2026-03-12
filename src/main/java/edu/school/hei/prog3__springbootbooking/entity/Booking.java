@@ -87,11 +87,11 @@ public class Booking {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Booking booking = (Booking) o;
-        return Objects.equals(getId(), booking.getId()) && Objects.equals(getClientName(), booking.getClientName()) && Objects.equals(getClientEmail(), booking.getClientEmail()) && Objects.equals(getClientPhoneNumber(), booking.getClientPhoneNumber()) && Objects.equals(getRoomNumber(), booking.getRoomNumber()) && Objects.equals(getRoomDescription(), booking.getRoomDescription()) && Objects.equals(getReservationDate(), booking.getReservationDate());
+        return Objects.equals(getId(), booking.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getClientName(), getClientEmail(), getClientPhoneNumber(), getRoomNumber(), getRoomDescription(), getReservationDate());
+        return Objects.hashCode(getId());
     }
 }
