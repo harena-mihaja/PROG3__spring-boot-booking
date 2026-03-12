@@ -23,15 +23,13 @@ public class BookingRepository {
     public List<Booking> saveBookings(List<Booking> newBookings) {
         List<Booking> savedOrModifiedBooking = new ArrayList<>();
         for (Booking booking : newBookings) {
+            checkRoomAvailability(booking);
             if (booking == null)
                 throw new IllegalArgumentException("Booking can not be null");
             if (!bookings.contains(booking)) {
                 if (booking.getId() == null)
-                {
                     booking.setId(getMaxId() + 1);
-                }
-            } else
-            {
+            } else {
                 Booking currentBooking = findBookingById(booking.getId());
                 bookings.remove(currentBooking);
             }
@@ -45,11 +43,19 @@ public class BookingRepository {
         return (bookings.stream().filter(booking -> booking.getId().longValue() == id)).findFirst().orElse(null);
     }
 
-    private Long getMaxId()
-    {
+    private Long getMaxId() {
         Optional<Booking> booking = bookings.stream()
                 .max(Comparator.comparing(Booking::getId));
-
         return (booking.isPresent() ? booking.get().getId() : 0);
+    }
+
+    private void checkRoomAvailability(Booking newBooking) {
+        List<Booking> currentBookings = findAllBookings();
+        for (Booking booking : currentBookings) {
+            if ((booking.getRoomNumber().equals(newBooking.getRoomNumber()) &&
+                    booking.getReservationDate().equals(newBooking.getReservationDate())) &&
+                    !booking.getId().equals(newBooking.getId()))
+                throw new IllegalArgumentException("The room " + newBooking.getRoomNumber() + " is already reserved for " + newBooking.getReservationDate());
+        }
     }
 }
